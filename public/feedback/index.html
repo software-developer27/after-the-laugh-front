@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback · After the Laugh</title>
+<meta name="description" content="Three short questions about After the Laugh. No name, no email.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#39807E">
+<link rel="stylesheet" href="/styles.css">
+<!-- Cloudflare Web Analytics (cookie-free). Replace TOKEN with your token: see README, "Before you upload". -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TOKEN"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32">After the Laugh</a>
+</header>
+<main id="main" class="page">
+<section class="stack" aria-labelledby="top">
+  <h1 id="top">Tell us what you think</h1>
+  <p class="lead">Three short questions. No name and no email, so we cannot reply.</p>
+</section>
+<form method="post" action="/api/feedback">
+  <fieldset>
+    <legend>Did the workbook help you?</legend>
+    <label class="choice"><input type="radio" name="helped" value="yes" required> <span>Yes</span></label>
+    <label class="choice"><input type="radio" name="helped" value="alittle"> <span>A little</span></label>
+    <label class="choice"><input type="radio" name="helped" value="notreally"> <span>Not really</span></label>
+    <label class="choice"><input type="radio" name="helped" value="unsure"> <span>Not sure yet</span></label>
+  </fieldset>
+  <fieldset>
+    <legend>How far did you get? <span class="muted">(optional)</span></legend>
+    <label class="choice"><input type="radio" name="reached" value="stoppedearly"> <span>I stopped during first aid</span></label>
+    <label class="choice"><input type="radio" name="reached" value="firstaid"> <span>I finished first aid</span></label>
+    <label class="choice"><input type="radio" name="reached" value="checkins"> <span>I did one or both check-ins</span></label>
+    <label class="choice"><input type="radio" name="reached" value="followups"> <span>I did the follow-ups</span></label>
+  </fieldset>
+  <div class="stack">
+    <label class="field-label" for="better">What would make it better? <span class="muted">(optional)</span></label>
+    <p id="better-hint" class="muted small">Up to 500 characters. Please leave out names and anything that could identify you or someone else.</p>
+    <textarea id="better" name="better" maxlength="500" aria-describedby="better-hint"></textarea>
+  </div>
+  <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <label class="tick"><input type="checkbox" name="consent" value="yes" required> <span>I agree that these answers are stored for up to 400 days to improve the workbook. They have no name or email attached. More on the <a href="/privacy/">privacy page</a>.</span></label>
+  <button class="btn btn-primary btn-block" type="submit">Send feedback</button>
+</form>
+<p class="muted small">If you feel worse or unsafe, please don't wait for an answer here: talk to your doctor, or in an emergency call 112 (Europe) or 911 (US).</p>
+</main>
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a href="/">After the Laugh</a>
+    <a href="/open/">Open the workbook</a>
+    <a href="/feedback/">Feedback</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:your-email@example.com">your-email@example.com</a>
+  </nav>
+  <p>In a medical emergency: call 112 (Europe) or 911 (US).</p>
+  <p>Made by YOUR NAME. A self-help workbook, not therapy or medical advice.</p>
+</footer>
+</body>
+</html>

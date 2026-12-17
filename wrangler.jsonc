@@ -1,0 +1,14 @@
+// How Cloudflare publishes the site. Read by `npx wrangler deploy`.
+{
+  // Must equal the Cloudflare project name. It becomes the site's address: after-the-laugh.paulatims.workers.dev
+  // Choose it before the first deploy; this is the link you share.
+  "name": "after-the-laugh",
+  "compatibility_date": "2026-06-01",
+  // Handles /api/go, /api/feedback and /api/stats; every other address is a file in public/.
+  "main": "worker/index.js",
+  // run_worker_first: /api/ addresses always reach the worker, also when a browser sends them as a page visit
+  // (a form post or a tapped link); without it the file server answers them with 404 or 405.
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  // The SAME KV list as the app (afterlaugh-counts): paste the same ID as in the app's wrangler.jsonc.
+  "kv_namespaces": [{ "binding": "COUNTS", "id": "86803e008aa64124ac9b8d2c78a71851" }]
+}
